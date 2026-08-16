@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISOPANNEL TECH | Construye mejor, compra con confianza</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        terracota: {
+                            50: '#fff8f6',
+                            100: '#fbece5',
+                            200: '#f7d5c7',
+                            300: '#efb29c',
+                            400: '#e38568',
+                            500: '#cb5b3d',
+                            600: '#b74427',
+                            700: '#98341b',
+                            800: '#7e2d1a',
+                            900: '#67281a',
+                            950: '#38130a'
+                        },
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#035485',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            dark: '#0B132B',
+                            slate: '#1C2541'
+                        },
+                        wa: {
+                            green: '#25D366',
+                            hover: '#1EBE57',
+                            dark: '#128C7E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-wa {
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.4);
+        }
+        .bg-grid-pattern {
+            background-size: 30px 30px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans bg-terracota-50 text-slate-800 antialiased selection:bg-wa-green selection:text-white">
+
+    <!-- HEADER NAV -->
+    <header class="sticky top-0 z-40 w-full bg-terracota-950/95 backdrop-blur border-b border-terracota-900 text-white transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-terracota-600 flex items-center justify-center font-black text-white text-xl shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-black text-xl tracking-wider text-white">ISOPANNEL <span class="text-amber-400">TECH</span></span>
+                        <span class="text-[10px] text-terracota-200/80 tracking-widest uppercase font-medium">Asesoría & Soluciones</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-terracota-100">
+                    <a href="#soluciones" class="hover:text-amber-400 transition-colors">Soluciones</a>
+                    <a href="#por-que-nosotros" class="hover:text-amber-400 transition-colors">Por qué elegirnos</a>
+                    <a href="#asistente" class="hover:text-amber-400 transition-colors">Asistente de Proyecto</a>
+                    <a href="#proceso" class="hover:text-amber-400 transition-colors">Cómo Funciona</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button onclick="openWAModal()" class="bg-wa-green hover:bg-wa-hover text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg hover:shadow-emerald-900/30 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Cotizar por WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-terracota-200 hover:bg-terracota-900 focus:outline-none" aria-label="Abrir Menú">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-terracota-950 border-b border-terracota-900 px-4 pt-2 pb-6 space-y-3">
+            <a href="#soluciones" onclick="toggleMobileMenu()" class="block py-2 text-terracota-100 hover:text-amber-400 text-base font-medium">Soluciones</a>
+            <a href="#por-que-nosotros" onclick="toggleMobileMenu()" class="block py-2 text-slate-300 hover:text-amber-400 text-base font-medium">Por qué elegirnos</a>
+            <a href="#asistente" onclick="toggleMobileMenu()" class="block py-2 text-slate-300 hover:text-amber-400 text-base font-medium">Asistente de Proyecto</a>
+            <a href="#proceso" onclick="toggleMobileMenu()" class="block py-2 text-slate-300 hover:text-amber-400 text-base font-medium">Cómo Funciona</a>
+            <div class="pt-2">
+                <button onclick="openWAModal()" class="w-full bg-wa-green hover:bg-wa-hover text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Cotizar por WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO PRINCIPAL -->
+    <section class="relative bg-terracota-950 text-white overflow-hidden bg-grid-pattern pt-8 pb-16 lg:pt-16 lg:pb-24">
+        <!-- Accent light overlays -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-terracota-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & Actions -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <!-- Trust Badge -->
+                    <div class="inline-flex items-center gap-2 bg-terracota-900/80 border border-terracota-800 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-300 backdrop-blur">
+                        <span class="flex h-2 w-2 rounded-full bg-wa-green animate-pulse"></span>
+                        <span>Asesoría Técnica y Soluciones en Chile 🇨🇱</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-none">
+                        Construye mejor, <br class="hidden sm:inline"/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-terracota-300 to-amber-100">
+                            compra con confianza.
+                        </span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-base sm:text-xl text-terracota-100/90 font-normal leading-relaxed max-w-2xl">
+                        Encuentra paneles Isopol, materiales complementarios y la orientación que necesitas para elegir una solución adecuada para tu proyecto de construcción.
+                    </p>
+
+                    <!-- CTAs Group -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                        <button onclick="openWAModal()" class="bg-wa-green hover:bg-wa-hover text-white px-8 py-4 rounded-xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-3 shadow-xl hover:shadow-emerald-900/40 transition-all transform hover:-translate-y-0.5 group">
+                            <i class="fa-brands fa-whatsapp text-2xl group-hover:scale-110 transition-transform"></i>
+                            <span>Cotizar por WhatsApp</span>
+                        </button>
+
+                        <a href="#asistente" class="bg-terracota-900/90 hover:bg-terracota-900 text-terracota-100 border border-terracota-700 px-6 py-4 rounded-xl font-semibold text-base flex items-center justify-center gap-2 hover:border-terracota-500 transition-all">
+                            <i class="fa-solid fa-calculator text-amber-400"></i>
+                            <span>Necesito asesoría para mi proyecto</span>
+                        </a>
+                    </div>
+
+                    <!-- Microcopy & Visual Trust Tags -->
+                    <div class="pt-2 border-t border-terracota-800/80">
+                        <p class="text-xs sm:text-sm text-terracota-200/80 mb-3 italic">
+                            Cuéntanos sobre tu proyecto y te ayudaremos a encontrar una solución adecuada.
+                        </p>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-4 text-xs sm:text-sm text-terracota-100 font-medium">
+                            <div class="flex items-center gap-1.5 sm:gap-2">
+                                <i class="fa-solid fa-circle-check text-wa-green"></i>
+                                <span>Atención personalizada</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 sm:gap-2">
+                                <i class="fa-solid fa-circle-check text-wa-green"></i>
+                                <span>Orientación previa</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 sm:gap-2">
+                                <i class="fa-solid fa-circle-check text-wa-green"></i>
+                                <span>Cotización a medida</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Visual Hero Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative Frame -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-terracota-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-100 transition duration-1000"></div>
+                        
+                        <div class="relative bg-terracota-900 border border-terracota-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                            
+                            <!-- Isometric Panel Visual Header -->
+                            <div class="bg-terracota-950 rounded-xl p-5 border border-terracota-800/80 text-center relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-terracota-500/10 opacity-50"></div>
+                                <div class="relative z-10 space-y-3">
+                                    <div class="w-16 h-16 bg-terracota-800 text-amber-400 rounded-2xl mx-auto flex items-center justify-center text-3xl shadow-md">
+                                        <i class="fa-solid fa-cubes"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-white">¿Qué vas a construir?</h3>
+                                    <p class="text-xs text-terracota-200/80">Desde techumbres y paredes aislantes hasta galpones o cámaras.</p>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Quick Advisor Card -->
+                            <div class="space-y-3">
+                                <p class="text-xs font-semibold text-terracota-300 uppercase tracking-wider">Te orientamos en:</p>
+                                
+                                <div class="flex items-start gap-3 p-3 bg-terracota-950/60 rounded-lg border border-terracota-800/60">
+                                    <div class="text-amber-400 text-lg pt-0.5"><i class="fa-solid fa-ruler-combined"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Cálculo de necesidades</h4>
+                                        <p class="text-xs text-terracota-200/80">Identifica los metros y complementos requeridos.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3 p-3 bg-terracota-950/60 rounded-lg border border-terracota-800/60">
+                                    <div class="text-amber-400 text-lg pt-0.5"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Aislamiento y Eficiencia</h4>
+                                        <p class="text-xs text-terracota-200/80">Evaluamos la mejor alternativa para tu espacio.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Fast Action Banner inside Hero -->
+                            <button onclick="openWAModal()" class="w-full bg-terracota-950 hover:bg-terracota-800 border border-wa-green/40 hover:border-wa-green text-emerald-400 hover:text-emerald-300 p-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg text-wa-green"></i>
+                                    <span>¿Dudas inmediatas? Habla con un asesor</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: EL PROBLEMA -->
+    <section class="py-16 sm:py-20 bg-terracota-100/70 border-b border-terracota-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Section -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-terracota-800 bg-terracota-200/80 px-3 py-1 rounded-full border border-terracota-300">
+                    Situación Común
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-terracota-950">
+                    ¿No estás seguro de qué material necesitas?
+                </h2>
+                <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+                    Iniciar un proyecto de construcción sin la guía adecuada suele generar incertidumbre antes de comenzar a invertir.
+                </p>
+            </div>
+
+            <!-- Problem Cards Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Duda en la elección</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        No sabes exactamente qué tipo de panel o densidad se adecúa mejor a tu estructura.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Incerteza en cantidades</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        No tienes claridad sobre cuánto material o accesorios comprar exactamente para no desperdiciar.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Riesgo de sobrecostos</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Temor a gastar de más o comprar elementos incompatibles que retrasen tu obra.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-hammer"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Inquietud de instalación</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Surgen dudas técnicas sobre cómo fijar o ensamblar de forma correcta y segura.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Emotional Consequence Banner & Transition -->
+            <div class="mt-12 bg-white rounded-2xl border border-terracota-200 p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 text-center md:text-left">
+                        <p class="text-sm sm:text-base text-slate-700 font-medium">
+                            <strong class="text-terracota-950 font-bold">Consecuencia habitual:</strong> Comprar sin claridad puede significar perder tiempo, realizar gastos innecesarios o avanzar con dudas durante la ejecución.
+                        </p>
+                        <p class="text-lg font-black text-terracota-700">
+                            Pero no tienes que resolverlo solo.
+                        </p>
+                    </div>
+                    <button onclick="openWAModal()" class="shrink-0 bg-terracota-950 hover:bg-terracota-900 text-white px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition-all">
+                        <i class="fa-brands fa-whatsapp text-wa-green text-lg"></i>
+                        <span>Recibir Orientación</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3: LAS SOLUCIONES -->
+    <section id="soluciones" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-terracota-700 bg-terracota-100 px-3 py-1 rounded-full border border-terracota-200">
+                    Propuesta Integral
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    Todo empieza por encontrar la solución adecuada.
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600">
+                    Te acompañamos en cada etapa para que tomes decisiones informadas para tu proyecto.
+                </p>
+            </div>
+
+            <!-- Solution Cards (4 Cards) -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Solution 1 -->
+                <div class="bg-terracota-50/50 border border-terracota-200 rounded-2xl p-6 hover:border-terracota-500 transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-terracota-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">1. Paneles Isopol</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Encuentra soluciones en paneles Isopol diseñadas para adaptarse a las necesidades específicas de tu proyecto de construcción.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-terracota-200/80 mt-6">
+                        <button onclick="openWAModal('Consulta sobre Paneles Isopol')" class="text-xs font-bold text-terracota-700 hover:text-terracota-900 flex items-center gap-1">
+                            <span>Consultar por Paneles</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="bg-terracota-50/50 border border-terracota-200 rounded-2xl p-6 hover:border-amber-500 transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">2. Materiales Complementarios</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Contamos con materiales complementarios indispensables para acompañar y completar las necesidades de tu obra.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-terracota-200/80 mt-6">
+                        <button onclick="openWAModal('Consulta sobre Materiales Complementarios')" class="text-xs font-bold text-amber-700 hover:text-amber-900 flex items-center gap-1">
+                            <span>Consultar Complementos</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="bg-terracota-50/50 border border-terracota-200 rounded-2xl p-6 hover:border-emerald-500 transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-emerald-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">3. Asesoría para Elegir</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Te ayudamos a entender qué solución puede ser más adecuada según las características y requerimientos de tu proyecto.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-terracota-200/80 mt-6">
+                        <button onclick="openWAModal('Asesoría para elegir solución')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1">
+                            <span>Solicitar Asesoría</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Solution 4 -->
+                <div class="bg-terracota-50/50 border border-terracota-200 rounded-2xl p-6 hover:border-terracota-700 transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 bg-terracota-800 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">4. Orientación de Instalación</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Recibe orientación clave para avanzar con mayor claridad en la instalación eficiente de tus materiales.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-terracota-200/80 mt-6">
+                        <button onclick="openWAModal('Orientación para instalación')" class="text-xs font-bold text-terracota-800 hover:text-terracota-950 flex items-center gap-1">
+                            <span>Pedir Orientación</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Intermediate CTA -->
+            <div class="mt-12 text-center">
+                <button onclick="openWAModal()" class="inline-flex items-center gap-3 bg-wa-green hover:bg-wa-hover text-white px-8 py-4 rounded-xl font-extrabold text-base shadow-lg transition-all">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Consultar qué solución necesitas por WhatsApp</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: ¿POR QUÉ ELEGIR ISOPANNEL TECH? -->
+    <section id="por-que-nosotros" class="py-16 sm:py-24 bg-terracota-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-300 bg-amber-500/20 border border-amber-500/30 px-3 py-1 rounded-full">
+                    Diferencial de Valor
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white">
+                    No se trata solo de comprar materiales.
+                </h2>
+                <p class="text-base sm:text-lg text-terracota-100/90 leading-relaxed">
+                    Cada proyecto es diferente. Por eso, antes de recomendar una solución, nuestro objetivo es ayudarte a entender qué necesitas realmente.
+                </p>
+                <div class="inline-block bg-terracota-950 border border-terracota-800 px-4 py-2 rounded-xl text-amber-300 text-sm font-semibold">
+                    La idea es simple: ayudarte a tomar una decisión con mayor claridad y confianza.
+                </div>
+            </div>
+
+            <!-- Benefits Grid (5 Visual Cards) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Benefit 1 -->
+                <div class="bg-terracota-950/80 border border-terracota-800 p-6 rounded-2xl hover:bg-terracota-950 transition-colors">
+                    <div class="text-amber-400 text-3xl mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Ahorra tiempo</h3>
+                    <p class="text-sm text-terracota-100/80 leading-relaxed">
+                        Evita perder tiempo buscando soluciones por tu cuenta sin contar con orientación previa.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-terracota-950/80 border border-terracota-800 p-6 rounded-2xl hover:bg-terracota-950 transition-colors">
+                    <div class="text-terracota-300 text-3xl mb-4">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Optimiza tu presupuesto</h3>
+                    <p class="text-sm text-terracota-100/80 leading-relaxed">
+                        Busca una compra más alineada con las necesidades reales de tu proyecto sin gastos imprevistos.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-terracota-950/80 border border-terracota-800 p-6 rounded-2xl hover:bg-terracota-950 transition-colors">
+                    <div class="text-emerald-400 text-3xl mb-4">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Asesoría personalizada</h3>
+                    <p class="text-sm text-terracota-100/80 leading-relaxed">
+                        Cuéntanos qué necesitas construir y recibe orientación directa pensada para tu caso.
+                    </p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="bg-terracota-950/80 border border-terracota-800 p-6 rounded-2xl hover:bg-terracota-950 transition-colors">
+                    <div class="text-amber-300 text-3xl mb-4">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Solución práctica</h3>
+                    <p class="text-sm text-terracota-100/80 leading-relaxed">
+                        Evalúa una alternativa rápida, clara y adecuada a la realidad de tu obra.
+                    </p>
+                </div>
+
+                <!-- Benefit 5 -->
+                <div class="bg-terracota-950/80 border border-terracota-800 p-6 rounded-2xl hover:bg-terracota-950 transition-colors sm:col-span-2 lg:col-span-1">
+                    <div class="text-wa-green text-3xl mb-4">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Avanza con mayor confianza</h3>
+                    <p class="text-sm text-terracota-100/80 leading-relaxed">
+                        Toma decisiones seguras reduciendo la incertidumbre antes de realizar tu compra.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BONUS CRO FEATURE: ASISTENTE INTERACTIVO DE PROYECTO -->
+    <section id="asistente" class="py-16 bg-terracota-950 border-t border-terracota-800 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-terracota-900 to-terracota-950 border border-terracota-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl"></div>
+
+                <div class="text-center space-y-3 mb-8">
+                    <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-amber-500/20 px-3 py-1 rounded-full border border-amber-500/30">Herramienta Rápida</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">Prepara tu consulta para WhatsApp</h2>
+                    <p class="text-sm text-terracota-100/80">Selecciona el tipo de proyecto para redactar automáticamente tu mensaje de orientación:</p>
+                </div>
+
+                <!-- Calculator Form -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-terracota-200 mb-2">1. ¿Qué vas a construir?</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="project-type-selector">
+                            <button type="button" onclick="selectProjectType(this, 'Techo / Techumbre')" class="type-btn active bg-terracota-600 text-white border-terracota-500 p-3 rounded-xl text-xs sm:text-sm font-semibold border text-center transition-all">
+                                <i class="fa-solid fa-house-chimney mb-1 block text-lg"></i>
+                                Techo / Cobertizo
+                            </button>
+                            <button type="button" onclick="selectProjectType(this, 'Muro / Pared Aislante')" class="type-btn bg-terracota-900 text-terracota-200 border-terracota-800 hover:border-terracota-600 p-3 rounded-xl text-xs sm:text-sm font-semibold border text-center transition-all">
+                                <i class="fa-solid fa-border-all mb-1 block text-lg"></i>
+                                Muros / Paredes
+                            </button>
+                            <button type="button" onclick="selectProjectType(this, 'Cierre Perimetral')" class="type-btn bg-terracota-900 text-terracota-200 border-terracota-800 hover:border-terracota-600 p-3 rounded-xl text-xs sm:text-sm font-semibold border text-center transition-all">
+                                <i class="fa-solid fa-vector-square mb-1 block text-lg"></i>
+                                Cierre Perimetral
+                            </button>
+                            <button type="button" onclick="selectProjectType(this, 'Cámara / Galpón')" class="type-btn bg-terracota-900 text-terracota-200 border-terracota-800 hover:border-terracota-600 p-3 rounded-xl text-xs sm:text-sm font-semibold border text-center transition-all">
+                                <i class="fa-solid fa-warehouse mb-1 block text-lg"></i>
+                                Galpón / Cámara
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-terracota-200 mb-2">2. Superficie aproximada (opcional)</label>
+                            <select id="project-size" class="w-full bg-terracota-900 border border-terracota-800 rounded-xl px-4 py-3 text-sm text-terracota-100 focus:outline-none focus:border-amber-400">
+                                <option value="Superficie no definida aún">Aún no estoy seguro</option>
+                                <option value="Menos de 50 m²">Menos de 50 m²</option>
+                                <option value="Entre 50 m² y 150 m²">Entre 50 m² y 150 m²</option>
+                                <option value="Más de 150 m²">Más de 150 m² (Proyecto Mediano/Grande)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-terracota-200 mb-2">3. ¿Qué necesitas definir?</label>
+                            <select id="project-need" class="w-full bg-terracota-900 border border-terracota-800 rounded-xl px-4 py-3 text-sm text-terracota-100 focus:outline-none focus:border-amber-400">
+                                <option value="Qué espesor y material me conviene">¿Qué espesor o panel me conviene?</option>
+                                <option value="Cuántos paneles y accesorios comprar">¿Cuánto material debo comprar?</option>
+                                <option value="Orientación de instalación">Orientación para la instalación</option>
+                                <option value="Cotización directa del proyecto">Cotización completa personalizada</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Output action -->
+                    <div class="pt-2 text-center">
+                        <button onclick="sendCalculatedWA()" class="w-full sm:w-auto bg-wa-green hover:bg-wa-hover text-white px-8 py-4 rounded-xl font-extrabold text-base flex items-center justify-center gap-3 shadow-xl transition-all mx-auto">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Enviar esta consulta por WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: SECCIÓN DE ALTA CONVERSIÓN (DUDAS) -->
+    <section class="py-16 sm:py-24 bg-gradient-to-b from-terracota-100/80 to-white border-y border-terracota-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-terracota-200 p-8 sm:p-12 shadow-xl text-center space-y-8 relative overflow-hidden">
+                
+                <div class="max-w-2xl mx-auto space-y-4">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+                        Atención Sin Compromiso
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-terracota-950">
+                        ¿No sabes exactamente qué necesitas?
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                        No necesitas tener todas las respuestas antes de contactarnos. Cuéntanos sobre tu proyecto, qué estás construyendo o qué necesitas resolver. Podemos orientarte para ayudarte a encontrar una solución adecuada antes de realizar tu compra.
+                    </p>
+                </div>
+
+                <!-- Visual Grid of Frequent Questions -->
+                <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto text-left">
+                    <div class="p-4 rounded-xl bg-terracota-50/60 border border-terracota-200 flex items-center gap-3">
+                        <i class="fa-solid fa-circle-question text-terracota-700 text-xl"></i>
+                        <span class="text-sm font-bold text-slate-800">¿Qué material necesito?</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-terracota-50/60 border border-terracota-200 flex items-center gap-3">
+                        <i class="fa-solid fa-calculator text-amber-600 text-xl"></i>
+                        <span class="text-sm font-bold text-slate-800">¿Cuánto debería comprar?</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-terracota-50/60 border border-terracota-200 flex items-center gap-3">
+                        <i class="fa-solid fa-thumbs-up text-emerald-600 text-xl"></i>
+                        <span class="text-sm font-bold text-slate-800">¿Qué solución me conviene?</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-terracota-50/60 border border-terracota-200 flex items-center gap-3">
+                        <i class="fa-solid fa-tools text-terracota-800 text-xl"></i>
+                        <span class="text-sm font-bold text-slate-800">¿Cómo puedo avanzar con la instalación?</span>
+                    </div>
+                </div>
+
+                <!-- Featured CTA -->
+                <div class="pt-4 space-y-2">
+                    <button onclick="openWAModal('Tengo dudas generales sobre mi proyecto')" class="bg-wa-green hover:bg-wa-hover text-white px-10 py-4 rounded-xl font-black text-lg inline-flex items-center gap-3 shadow-xl hover:shadow-emerald-900/30 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>Hablar por WhatsApp</span>
+                    </button>
+                    <p class="text-xs text-slate-500 font-medium">Cuéntanos sobre tu proyecto y conversemos.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: PROCESO SIMPLE -->
+    <section id="proceso" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                    Metodología
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">
+                    Así de simple.
+                </h2>
+                <p class="text-base text-slate-600">
+                    Tres pasos rápidos para pasar de la duda a la ejecución con total confianza.
+                </p>
+            </div>
+
+            <!-- Steps Grid -->
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                
+                <!-- Connector Line for Desktop -->
+                <div class="hidden md:block absolute top-1/2 left-1/6 right-1/6 h-0.5 bg-terracota-200 -z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative bg-terracota-50/40 border border-terracota-200 p-8 rounded-2xl text-center space-y-4 shadow-sm z-10 hover:border-terracota-400 transition-colors">
+                    <div class="w-12 h-12 bg-terracota-950 text-amber-400 font-black rounded-full flex items-center justify-center text-xl mx-auto shadow">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Cuéntanos sobre tu proyecto</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Explícanos qué necesitas construir, las medidas estimadas o el problema que quieres resolver.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-terracota-50/40 border border-terracota-200 p-8 rounded-2xl text-center space-y-4 shadow-sm z-10 hover:border-terracota-400 transition-colors">
+                    <div class="w-12 h-12 bg-terracota-950 text-amber-400 font-black rounded-full flex items-center justify-center text-xl mx-auto shadow">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Te ayudamos a encontrar una solución</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Analizamos la información que nos compartes para orientarte en la elección adecuada de materiales.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-terracota-50/40 border border-terracota-200 p-8 rounded-2xl text-center space-y-4 shadow-sm z-10 hover:border-terracota-400 transition-colors">
+                    <div class="w-12 h-12 bg-terracota-950 text-amber-400 font-black rounded-full flex items-center justify-center text-xl mx-auto shadow">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Recibe tu cotización personalizada</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Una vez entendidas tus necesidades, podrás solicitar una cotización clara y detallada.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Fast Action CTA -->
+            <div class="mt-12 text-center">
+                <button onclick="openWAModal()" class="inline-flex items-center gap-2 text-sm font-bold text-terracota-800 hover:text-terracota-950 bg-terracota-100 hover:bg-terracota-200 border border-terracota-300 px-6 py-3 rounded-xl transition-all">
+                    <span>Comenzar Paso 1 por WhatsApp</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 7: CONFIANZA Y EXPERIENCIA -->
+    <section class="py-16 sm:py-20 bg-terracota-900 text-white border-t border-terracota-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Institutional Message Quote Banner -->
+            <div class="max-w-4xl mx-auto bg-terracota-950/90 border border-terracota-800 rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xl relative">
+                <div class="text-amber-400 text-4xl">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <blockquote class="text-lg sm:text-2xl font-semibold text-terracota-100 leading-relaxed">
+                    “Nuestros clientes valoran especialmente la asesoría personalizada y la rapidez para encontrar una solución adecuada a sus proyectos.”
+                </blockquote>
+                <div class="text-xs uppercase tracking-widest text-terracota-300 font-bold">
+                    ISOPANNEL TECH — Compromiso con la Claridad
+                </div>
+            </div>
+
+            <!-- Future Project & Testimonial Scalability Placeholders -->
+            <div class="mt-16 grid md:grid-cols-3 gap-6 opacity-80">
+                
+                <div class="bg-terracota-950/40 border border-dashed border-terracota-800 rounded-2xl p-6 text-center space-y-3">
+                    <div class="w-12 h-12 bg-terracota-950 text-terracota-300 rounded-xl flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-terracota-100">Proyectos Realizados</h4>
+                    <p class="text-xs text-terracota-200/70">Espacio reservado para galerías y fotografías de obras ejecutadas.</p>
+                </div>
+
+                <div class="bg-terracota-950/40 border border-dashed border-terracota-800 rounded-2xl p-6 text-center space-y-3">
+                    <div class="w-12 h-12 bg-terracota-950 text-terracota-300 rounded-xl flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-terracota-100">Experiencias de Clientes</h4>
+                    <p class="text-xs text-terracota-200/70">Espacio preparado para incorporar opiniones y valoraciones verificadas.</p>
+                </div>
+
+                <div class="bg-terracota-950/40 border border-dashed border-terracota-800 rounded-2xl p-6 text-center space-y-3">
+                    <div class="w-12 h-12 bg-terracota-950 text-terracota-300 rounded-xl flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-terracota-100">Casos de Uso</h4>
+                    <p class="text-xs text-terracota-200/70">Espacio preparado para mostrar ejemplos de aplicación en terreno.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 8: CTA FINAL -->
+    <section id="contacto" class="py-20 sm:py-28 bg-terracota-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-wa-dark/20 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
+            
+            <div class="w-20 h-20 bg-wa-green/20 text-wa-green rounded-3xl flex items-center justify-center text-4xl mx-auto border border-wa-green/30 glow-wa">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-3xl mx-auto leading-tight">
+                ¿Listo para encontrar la solución adecuada para tu proyecto?
+            </h2>
+
+            <p class="text-base sm:text-xl text-terracota-100/90 max-w-2xl mx-auto leading-relaxed">
+                Cuéntanos qué necesitas y solicita asesoría junto con una cotización personalizada.
+            </p>
+
+            <div class="pt-4">
+                <button onclick="openWAModal()" class="bg-wa-green hover:bg-wa-hover text-white px-10 py-5 rounded-2xl font-black text-xl inline-flex items-center gap-4 shadow-2xl hover:shadow-emerald-900/50 transition-all transform hover:-translate-y-1">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    <span>Cotizar por WhatsApp</span>
+                </button>
+            </div>
+
+            <div class="pt-6 flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-terracota-200/80">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-phone text-emerald-400"></i> +56 9 6628 4403</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-phone text-emerald-400"></i> +56 9 4538 3523</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-amber-400"></i> Respuesta rápida en horario hábil</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-terracota-950 border-t border-terracota-900 text-terracota-300 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                
+                <!-- Col 1: Brand -->
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-white text-lg">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <span class="font-black text-lg text-white tracking-wider">ISOPANNEL TECH</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-terracota-200/80 max-w-md leading-relaxed">
+                        Soluciones y asesoría para proyectos de construcción. Te ayudamos a identificar qué materiales y complementos necesitas realmente antes de comprar.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Navegación</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#soluciones" class="hover:text-amber-400 transition-colors">Soluciones</a></li>
+                        <li><a href="#por-que-nosotros" class="hover:text-amber-400 transition-colors">Por qué elegirnos</a></li>
+                        <li><a href="#asistente" class="hover:text-amber-400 transition-colors">Asistente de Proyecto</a></li>
+                        <li><a href="#proceso" class="hover:text-amber-400 transition-colors">Cómo Funciona</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact info -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Contacto Directo</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>
+                            <button onclick="openWAModal('Contacto 1')" class="hover:text-wa-green transition-colors flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-wa-green"></i>
+                                <span>+56 9 6628 4403</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openWAModal('Contacto 2')" class="hover:text-wa-green transition-colors flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-wa-green"></i>
+                                <span>+56 9 4538 3523</span>
+                            </button>
+                        </li>
+                        <li class="text-slate-500 pt-2">Chile</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-terracota-900 text-xs text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-terracota-300/60">
+                <p>&copy; 2026 ISOPANNEL TECH. Todos los derechos reservados.</p>
+                <p class="text-[11px]">“Construye mejor, compra con confianza.”</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button onclick="openWAModal('Botón Flotante')" class="bg-wa-green hover:bg-wa-hover text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all transform hover:scale-110 relative group glow-wa" aria-label="Contactar por WhatsApp">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+            <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-amber-500"></span>
+            </span>
+        </button>
+    </div>
+
+    <!-- WHATSAPP ADVISOR SELECTION MODAL -->
+    <div id="wa-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-white animate-in fade-in zoom-in duration-200">
+            
+            <!-- Close button -->
+            <button onclick="closeWAModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 bg-wa-green/20 text-wa-green rounded-2xl flex items-center justify-center text-2xl mx-auto border border-wa-green/30">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">¿Con cuál asesor deseas hablar?</h3>
+                <p class="text-xs text-slate-300">Selecciona cualquiera de nuestros contactos directos para recibir asesoría personalizada para tu proyecto:</p>
+            </div>
+
+            <!-- Contacts Options -->
+            <div class="space-y-3">
+                
+                <!-- Advisor 1 -->
+                <a id="wa-link-1" href="#" target="_blank" onclick="closeWAModal()" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-wa-green rounded-2xl transition-all group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-amber-400 font-bold">
+                            <i class="fa-solid fa-user-headset"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">Asesor de Proyectos 1</h4>
+                            <p class="text-xs text-slate-400">+56 9 6628 4403</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-wa-green transition-colors"></i>
+                </a>
+
+                <!-- Advisor 2 -->
+                <a id="wa-link-2" href="#" target="_blank" onclick="closeWAModal()" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-wa-green rounded-2xl transition-all group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-sky-400 font-bold">
+                            <i class="fa-solid fa-user-headset"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">Asesor de Proyectos 2</h4>
+                            <p class="text-xs text-slate-400">+56 9 4538 3523</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-wa-green transition-colors"></i>
+                </a>
+
+            </div>
+
+            <div class="text-center">
+                <p class="text-[11px] text-slate-400">Mensaje inicial predeterminado: <br/><span class="text-slate-300 italic">“Hola, quiero recibir asesoría y solicitar una cotización para mi proyecto.”</span></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Default Numbers and Base Message
+        const PHONE_1 = "56966284403";
+        const PHONE_2 = "56945383523";
+        const DEFAULT_MSG = "Hola, quiero recibir asesoría y solicitar una cotización para mi proyecto.";
+
+        let selectedProjectType = "Techo / Cobertizo";
+
+        // Open Modal and dynamically construct WhatsApp links
+        function openWAModal(context) {
+            let customText = DEFAULT_MSG;
+            if (context && typeof context === 'string') {
+                customText = `Hola, quisiera recibir asesoría respecto a: ${context}.`;
+            }
+
+            const encodedText = encodeURIComponent(customText);
+            
+            document.getElementById('wa-link-1').href = `https://wa.me/${PHONE_1}?text=${encodedText}`;
+            document.getElementById('wa-link-2').href = `https://wa.me/${PHONE_2}?text=${encodedText}`;
+            
+            document.getElementById('wa-modal').classList.remove('hidden');
+        }
+
+        function closeWAModal() {
+            document.getElementById('wa-modal').classList.add('hidden');
+        }
+
+        // Toggle mobile menu drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Project Type Selector in Assistant Tool
+        function selectProjectType(btn, type) {
+            selectedProjectType = type;
+            const buttons = document.querySelectorAll('.type-btn');
+            buttons.forEach(b => {
+                b.classList.remove('bg-terracota-600', 'text-white', 'border-terracota-500');
+                b.classList.add('bg-terracota-900', 'text-terracota-200', 'border-terracota-800');
+            });
+
+            btn.classList.remove('bg-terracota-900', 'text-terracota-200', 'border-terracota-800');
+            btn.classList.add('bg-terracota-600', 'text-white', 'border-terracota-500');
+        }
+
+        // Calculate and build custom message for WhatsApp from interactive tool
+        function sendCalculatedWA() {
+            const size = document.getElementById('project-size').value;
+            const need = document.getElementById('project-need').value;
+
+            const text = `Hola, quiero recibir asesoría para mi proyecto de ${selectedProjectType}.\n- Superficie estimada: ${size}\n- Consulta principal: ${need}`;
+            const encoded = encodeURIComponent(text);
+
+            // Open Modal with precalculated links
+            document.getElementById('wa-link-1').href = `https://wa.me/${PHONE_1}?text=${encoded}`;
+            document.getElementById('wa-link-2').href = `https://wa.me/${PHONE_2}?text=${encoded}`;
+            document.getElementById('wa-modal').classList.remove('hidden');
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeWAModal();
+            }
+        });
+    </script>
+</body>
+</html>
